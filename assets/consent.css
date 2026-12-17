@@ -1,0 +1,174 @@
+/* Page de consentement OAuth (oauth/consent/) — complète style.css, ne le modifie pas.
+   Une carte centrée sous le bandeau bleu nuit ; un seul état visible à la fois. */
+
+:root {
+  --danger: #a3261b;
+  --danger-bg: #fdecea;
+  --field-bg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --danger: #ffb4ab;
+    --danger-bg: #3a1714;
+    --field-bg: #0a1627;
+  }
+}
+
+.consent-wrap { padding-block: 2rem 0; }
+.consent {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+@media (min-width: 48rem) {
+  .consent-wrap { padding-block: 3rem 0; }
+  .consent { padding: 2.25rem 2.5rem; }
+}
+.consent [hidden] { display: none !important; }
+.consent h2 { margin: 0 0 0.75rem; font-size: 1.375rem; }
+.consent p { margin: 0 0 1rem; }
+.consent > :last-child > :last-child { margin-bottom: 0; }
+.consent-note { color: var(--ink-variant); font-size: 0.9375rem; }
+
+/* Chargement */
+.attente { display: flex; align-items: center; gap: 0.875rem; margin: 0; color: var(--ink-variant); }
+.attente::before {
+  content: "";
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  animation: tourne 800ms linear infinite;
+}
+@keyframes tourne { to { transform: rotate(360deg); } }
+
+/* Messages */
+.alerte {
+  margin: 0 0 1.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--danger);
+  background: var(--danger-bg);
+  color: var(--ink);
+}
+.alerte:empty { display: none; }
+.erreur-titre { color: var(--danger); }
+
+/* Formulaire de connexion */
+.champ { display: grid; gap: 0.375rem; margin-bottom: 1rem; }
+.champ label { font-weight: 600; font-size: 0.9375rem; }
+.champ input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--field-bg);
+  color: var(--ink);
+  font: inherit;
+}
+.champ input:hover { border-color: var(--link); }
+.consent .btn { width: 100%; }
+.consent .btn[disabled] { opacity: 0.6; cursor: progress; }
+.consent .btn[disabled]:active { transform: none; }
+.ou {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 1.25rem 0;
+  color: var(--ink-variant);
+  font-size: 0.9375rem;
+}
+.ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* Demande d'autorisation */
+.client { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.client-logo, .client-initiale {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface-low);
+  object-fit: contain;
+}
+.client-initiale {
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--primary);
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.client h2 { margin: 0; font-size: 1.375rem; overflow-wrap: anywhere; }
+.client p { margin: 0.125rem 0 0; color: var(--ink-variant); font-size: 0.9375rem; }
+
+.sous-titre {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-variant);
+}
+.scopes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.scopes li { margin: 0; padding: 0.75rem 0 0.75rem 1.75rem; border-bottom: 1px solid var(--line); position: relative; line-height: 1.45; }
+.scopes li::before {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  top: 1.05rem;
+  width: 0.7rem;
+  height: 0.4rem;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+.scopes strong { display: block; }
+.scopes span { color: var(--ink-variant); font-size: 0.9375rem; }
+
+.uri {
+  display: block;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-low);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.compte {
+  margin: 1.5rem 0 !important;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-variant);
+  font-size: 0.9375rem;
+}
+.compte strong { color: var(--ink); overflow-wrap: anywhere; }
+.lien-bouton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+.lien-bouton:hover { text-decoration-color: currentColor; }
+
+.decision { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.decision .btn { flex: 1 1 10rem; width: auto; }
+.consent-rappel { margin: 1rem 0 0 !important; }
