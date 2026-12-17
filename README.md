@@ -13,6 +13,7 @@ Publié par GitHub Pages : https://artek60744.github.io/swimtrackr-support/
 | `cgu.html` | Conditions générales d'utilisation |
 | `supprimer-compte.html` | Procédure de suppression de compte (exigence Apple 5.1.1(v)) |
 | `mentions-legales.html` | Éditeur, hébergement, cookies |
+| `oauth/consent/index.html` | Page de consentement OAuth 2.1 (flux Supabase Auth, `noindex`, hors menu et sitemap) — test : `node tests/oauth-consent.test.mjs` |
 
 Aucune dépendance, aucun build : les fichiers HTML/CSS sont servis tels quels. Tous les liens sont
 relatifs, le site fonctionne sous son sous-chemin GitHub Pages.
