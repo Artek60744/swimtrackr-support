@@ -1,9 +1,9 @@
-# Site public Nage Club — présentation et support
+# Site public SwimTrackr — présentation et support
 
 Site statique public : présentation de l'application, **URL de support** et **URL de politique de
-confidentialité** pour la fiche App Store de l'application Nage Club (`fr.nageclub.app`).
+confidentialité** pour la fiche App Store de l'application SwimTrackr (`fr.nageclub.app`).
 
-Publié par GitHub Pages : https://artek60744.github.io/nage-club-support/
+Publié par GitHub Pages : https://artek60744.github.io/swimtrackr-support/
 
 | Page | Rôle |
 |---|---|
