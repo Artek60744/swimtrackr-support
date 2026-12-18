@@ -8,8 +8,7 @@
  *   - elle nomme Claude et ChatGPT, chacun avec ses étapes numérotées ;
  *   - elle dit que le service est réservé aux clubs abonnés (refus pour l'offre Découverte) ;
  *   - elle liste chaque outil du serveur, et aucun outil de suppression ;
- *   - elle ne promet aucune donnée de santé : rien de santé dans « Ce qu'il peut faire », et l'ACWR /
- *     le Hooper / les statuts n'apparaissent qu'en moyennes de groupe, à partir de cinq nageurs ;
+ *   - elle ne promet aucune donnée de santé : rien de santé dans « Ce qu'il peut faire », et l'ACWR, le Hooper et les statuts ne sortent pas du tout, même en moyenne de groupe ;
  *   - `mcp.html` est lié depuis `index.html`, depuis la FAQ, et dans le pied de page de chaque page ;
  *   - aucune URL absolue hors liste blanche, aucun script autre que `assets/app.js`, aucun script tiers
  *     ajouté aux pages publiques ; liens locaux existants ; titres hiérarchisés, `alt` partout.
@@ -223,7 +222,7 @@ verifier(
   (outilsTexte.match(SANTE) || [''])[0],
 );
 const limites = texte(section(html, 'limites', 'retirer'));
-verifier('« Aucune donnée de santé individuelle » est écrit', /Aucune donnée de santé individuelle/.test(limites));
+verifier('« Aucune donnée de santé, ni individuelle ni de groupe » est écrit', /Aucune donnée de santé, ni individuelle ni de groupe/.test(limites));
 verifier('« Aucune suppression » est écrit', /Aucune suppression/.test(limites));
 // Partout dans la page : une phrase qui nomme ACWR, Hooper ou statuts les nie, ou les borne à une moyenne
 // de groupe à partir de cinq nageurs.

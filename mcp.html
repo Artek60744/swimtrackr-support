@@ -118,7 +118,7 @@
 <tr><td data-label="Demande">Lister les nageurs d'un groupe (nom et prénom)</td><td data-label="Outil"><code>lister_nageurs</code></td><td data-label="Effet">lecture</td></tr>
 <tr><td data-label="Demande">Lire les charges d'un nageur, séance par séance : volume nagé, charge externe, répartition par zones</td><td data-label="Outil"><code>charges_nageur</code></td><td data-label="Effet">lecture</td></tr>
 <tr><td data-label="Demande">Résumé d'un groupe sur une période : volume nagé et nombre de séances par nageur, volume et charge externe du groupe</td><td data-label="Outil"><code>resume_groupe</code></td><td data-label="Effet">lecture</td></tr>
-<tr><td data-label="Demande">État d'ensemble d'un groupe sur les quatre dernières semaines : effectif, volume total, charge externe totale, et des moyennes de groupe qui ne nomment personne (voir plus bas)</td><td data-label="Outil"><code>etat_groupe</code></td><td data-label="Effet">lecture</td></tr>
+<tr><td data-label="Demande">État d'ensemble d'un groupe sur les quatre dernières semaines : effectif, volume total, charge externe totale</td><td data-label="Outil"><code>etat_groupe</code></td><td data-label="Effet">lecture</td></tr>
 <tr class="row-key"><td data-label="Demande"><strong>Créer</strong> une séance</td><td data-label="Outil"><code>creer_seance</code></td><td data-label="Effet">écrit dans l'app</td></tr>
 <tr class="row-key"><td data-label="Demande"><strong>Modifier</strong> une séance encore planifiée (tout son contenu est remplacé)</td><td data-label="Outil"><code>modifier_seance</code></td><td data-label="Effet">écrit dans l'app</td></tr>
 <tr class="row-key"><td data-label="Demande"><strong>Créer</strong> un groupe, dans la limite de votre offre</td><td data-label="Outil"><code>creer_groupe</code></td><td data-label="Effet">écrit dans l'app</td></tr>
@@ -130,7 +130,7 @@
 <h2 id="limites">Ce qu'il ne fait pas</h2>
 <ul>
 <li><strong>Aucune suppression</strong> : aucun outil n'efface une séance, un groupe ou un nageur.</li>
-<li><strong>Aucune donnée de santé individuelle</strong> : ni questionnaire, ni charge interne (effort ressenti), ni ACWR, ni Hooper, ni statut, ni poids d'un nageur. Seul l'état d'ensemble d'un groupe peut donner un ACWR moyen, un Hooper moyen et la répartition des statuts, à partir de cinq nageurs, sans nommer ni identifier personne ; en dessous, ces moyennes ne sont pas communiquées.</li>
+<li><strong>Aucune donnée de santé, ni individuelle ni de groupe</strong> : ni questionnaire, ni charge interne (effort ressenti), ni ACWR, ni Hooper, ni statut, ni poids — aucune métrique de santé ne sort par le MCP.</li>
 <li>Pas de gestion des équipes, des présences, des compétitions ni des abonnements : cela reste dans l'application.</li>
 <li>Il ne voit pas d'autres groupes que ceux de votre compte, ni les données d'un autre club.</li>
 </ul>
@@ -142,7 +142,6 @@
 <details class="q"><summary>« Impossible de trouver un serveur MCP à cette URL »</summary><div class="a"><p>Vérifiez l'adresse : elle doit être complète, sans espace, et se terminer par <code>/functions/v1/mcp</code>. Le plus sûr est de la copier depuis cette page.</p></div></details>
 <details class="q"><summary>Le serveur refuse en parlant de l'offre Découverte</summary><div class="a"><p>Votre club n'est pas abonné : le serveur MCP est réservé aux offres payantes. L'abonnement se souscrit dans l'application iPhone. <a href="index.html#offres">Voir les offres</a></p></div></details>
 <details class="q"><summary>L'assistant ne voit pas un groupe, ou refuse d'y écrire</summary><div class="a"><p>C'est normal : il agit avec les droits de votre compte, et ne voit que les groupes que vous encadrez. Si vous devez y avoir accès, voyez-le avec l'administrateur de votre club.</p></div></details>
-<details class="q"><summary>Les moyennes de santé d'un groupe sont vides</summary><div class="a"><p>Elles ne sont communiquées qu'à partir de cinq nageurs : sur un petit effectif, une moyenne redevient une donnée individuelle.</p></div></details>
 
 <div class="notice">
 <p><strong>Une question sur le connecteur ?</strong> Écrivez à <a href="mailto:bart.lecon60@gmail.com?subject=SwimTrackr%20-%20Claude%20et%20ChatGPT">bart.lecon60@gmail.com</a>. Nous répondons sous 48 h ouvrées.</p>
