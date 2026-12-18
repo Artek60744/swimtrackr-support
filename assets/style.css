@@ -161,6 +161,7 @@ a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 
 .wrap { width: 100%; max-width: var(--wide); margin-inline: auto; padding-inline: var(--gutter); }
 .prose { max-width: var(--measure); min-width: 0; }
+.prose code { overflow-wrap: anywhere; font-size: 0.9375em; }
 
 /* Intertitres : petites capitales espacées, précédées d'un trait */
 .eyebrow,
