@@ -8,7 +8,8 @@ Publié par GitHub Pages : https://artek60744.github.io/swimtrackr-support/
 | Page | Rôle |
 |---|---|
 | `index.html` | Présentation, offres et support (URL de support à déclarer dans App Store Connect ; ancre `#contact`) |
-| `faq.html` | 18 questions fréquentes |
+| `faq.html` | 19 questions fréquentes |
+| `mcp.html` | Tutoriel : connecter SwimTrackr (serveur MCP) à Claude ou ChatGPT — test : `node tests/mcp-page.test.mjs` |
 | `confidentialite.html` | Politique de confidentialité (URL à déclarer dans App Store Connect) |
 | `cgu.html` | Conditions générales d'utilisation |
 | `supprimer-compte.html` | Procédure de suppression de compte (exigence Apple 5.1.1(v)) |

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecter SwimTrackr à Claude ou ChatGPT — SwimTrackr</title>
+<meta name="description" content="Préparer les séances de votre club depuis Claude ou ChatGPT : brancher le serveur MCP de SwimTrackr, ce qu'il peut faire, ce qu'il ne fait pas, et comment retirer l'accès.">
+<link rel="canonical" href="https://artek60744.github.io/swimtrackr-support/mcp.html">
+<meta name="theme-color" content="#01387B" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1A33" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="SwimTrackr">
+<meta property="og:title" content="Connecter SwimTrackr à Claude ou ChatGPT — SwimTrackr">
+<meta property="og:description" content="Préparer les séances de votre club depuis Claude ou ChatGPT : brancher le serveur MCP de SwimTrackr, ce qu'il peut faire, ce qu'il ne fait pas, et comment retirer l'accès.">
+<meta property="og:url" content="https://artek60744.github.io/swimtrackr-support/mcp.html">
+<meta property="og:image" content="https://artek60744.github.io/swimtrackr-support/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SwimTrackr : « La charge et la forme de vos nageurs, en un coup d'œil. » À droite, l'écran d'une séance dans l'application.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="index.html"><img src="assets/logo.png" width="36" height="36" alt=""><span>SwimTrackr</span></a>
+<nav class="nav" aria-label="Navigation principale">
+<details>
+<summary>Menu</summary>
+<ul class="nav-list"><li><a href="index.html#fonctionnalites">Fonctionnalités</a></li><li><a href="index.html#offres">Offres</a></li><li><a href="index.html#support">Support</a></li><li class="nav-cta"><a class="btn btn-small" href="mailto:bart.lecon60@gmail.com?subject=SwimTrackr">Nous écrire</a></li></ul>
+</details>
+</nav>
+</div>
+</header>
+<main id="contenu">
+
+<div class="page-head"><div class="wrap">
+<p class="eyebrow">Aide</p>
+<h1>Connecter SwimTrackr à Claude ou ChatGPT</h1>
+<p class="meta">Préparer les séances du club depuis votre assistant, avec les droits de votre compte.</p>
+</div><div class="lane-rope" aria-hidden="true"></div></div>
+<div class="wrap section doc">
+<aside class="doc-aside"><nav class="toc" aria-label="Sur cette page"><details open><summary>Sur cette page</summary><ul><li><a href="#principe">Ce que c'est</a></li><li><a href="#pour-qui">Pour qui</a></li><li><a href="#claude">Avec Claude</a></li><li><a href="#chatgpt">Avec ChatGPT</a></li><li><a href="#outils">Ce qu'il peut faire</a></li><li><a href="#limites">Ce qu'il ne fait pas</a></li><li><a href="#retirer">Retirer l'accès</a></li><li><a href="#depannage">Dépannage</a></li></ul></details></nav></aside>
+<div class="prose">
+<p class="lede">Un assistant comme Claude ou ChatGPT peut lire et préparer les séances de votre club, si vous lui branchez SwimTrackr. Cette page explique comment, et ce que l'assistant voit.</p>
+
+<h2 id="principe">Ce que c'est</h2>
+<p>SwimTrackr propose un <strong>serveur MCP</strong> (Model Context Protocol, le protocole qui permet de brancher un service sur un assistant). Une fois branché, vous pouvez demander à l'assistant, en français courant : « liste les séances du groupe Élite la semaine prochaine », « prépare une séance de seuil de 4 000 m pour jeudi ».</p>
+<p>Chaque action est faite <strong>au nom de l'utilisateur connecté et avec ses droits</strong> : les mêmes règles que dans l'application. Un entraîneur ne voit que les groupes qu'il encadre ; rien n'est partagé avec d'autres clubs.</p>
+<p>Les informations que les outils renvoient (noms des nageurs, séances, volumes) sont lues par l'assistant que vous utilisez : elles sont alors traitées par son fournisseur, Anthropic ou OpenAI, selon ses propres conditions.</p>
+
+<h2 id="pour-qui">Pour qui</h2>
+<ul>
+<li><strong>Réservé aux clubs abonnés</strong> (offres Équipe, Collectif, Club, Grand club, mois d'essai compris). Avec l'offre Découverte, le serveur répond par un refus qui l'explique. <a href="index.html#offres">Voir les offres</a></li>
+<li>Un compte d'assistant qui accepte les <strong>connecteurs personnalisés</strong> : Claude Pro ou Max, ChatGPT Plus, Pro ou Business, selon ce que le fournisseur ouvre à chaque offre.</li>
+</ul>
+<p>Adresse du serveur, à copier telle quelle :</p>
+<p><code>https://nhcnczzqjohpqowaqsaw.supabase.co/functions/v1/mcp</code></p>
+
+<h2 id="claude">Avec Claude</h2>
+<ol class="steps">
+<li>
+<h3>Ouvrir les connecteurs</h3>
+<p>Dans Claude, ouvrez les <strong>Réglages</strong>, puis la rubrique <strong>Connecteurs</strong>.</p>
+</li>
+<li>
+<h3>Ajouter SwimTrackr</h3>
+<p>Choisissez <strong>Ajouter un connecteur personnalisé</strong>. Nom : <strong>SwimTrackr</strong>. URL : l'adresse du serveur ci-dessus, en entier.</p>
+</li>
+<li>
+<h3>Se connecter</h3>
+<p>Cliquez sur le bouton de connexion du connecteur. La page de consentement SwimTrackr s'ouvre dans votre navigateur.</p>
+</li>
+<li>
+<h3>Autoriser</h3>
+<p>Connectez-vous avec votre compte SwimTrackr, vérifiez la demande, puis cliquez sur <strong>Autoriser</strong>.</p>
+</li>
+<li>
+<h3>C'est prêt</h3>
+<p>De retour dans Claude, les outils SwimTrackr sont disponibles dans vos conversations.</p>
+</li>
+</ol>
+
+<h2 id="chatgpt">Avec ChatGPT</h2>
+<ol class="steps">
+<li>
+<h3>Activer le mode développeur</h3>
+<p>Dans ChatGPT, ouvrez les <strong>Paramètres</strong>, puis <strong>Connecteurs</strong>. Selon la version, passez par <strong>Paramètres avancés</strong> pour activer le <strong>Mode développeur</strong>.</p>
+</li>
+<li>
+<h3>Créer le connecteur</h3>
+<p>Choisissez <strong>Créer un connecteur</strong>. Nom : <strong>SwimTrackr</strong>. URL : l'adresse du serveur ci-dessus, en entier.</p>
+</li>
+<li>
+<h3>Autoriser</h3>
+<p>La page de consentement SwimTrackr s'ouvre : connectez-vous avec votre compte SwimTrackr, puis cliquez sur <strong>Autoriser</strong>. Les outils SwimTrackr sont alors disponibles dans ChatGPT.</p>
+</li>
+</ol>
+<p>Les libellés des réglages de Claude et de ChatGPT changent parfois d'une version à l'autre : cherchez la rubrique des connecteurs.</p>
+
+<h2 id="outils">Ce qu'il peut faire</h2>
+<p>Voici les outils du serveur, tels qu'ils sont aujourd'hui. Les quatre outils qui écrivent agissent aussitôt dans l'application du club : l'assistant doit vous les annoncer avant de les lancer.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Ce que vous pouvez demander</th><th scope="col">Outil</th><th scope="col">Effet</th></tr></thead>
+<tbody>
+<tr><td data-label="Demande">Lister vos groupes</td><td data-label="Outil"><code>lister_groupes</code></td><td data-label="Effet">lecture</td></tr>
+<tr><td data-label="Demande">Lister les séances, par groupe et par période</td><td data-label="Outil"><code>lister_seances</code></td><td data-label="Effet">lecture</td></tr>
+<tr><td data-label="Demande">Détailler une séance : blocs, préparation physique, exercices</td><td data-label="Outil"><code>detail_seance</code></td><td data-label="Effet">lecture</td></tr>
+<tr><td data-label="Demande">Lister les nageurs d'un groupe (nom et prénom)</td><td data-label="Outil"><code>lister_nageurs</code></td><td data-label="Effet">lecture</td></tr>
+<tr><td data-label="Demande">Lire les charges d'un nageur, séance par séance : volume nagé, charge externe, répartition par zones</td><td data-label="Outil"><code>charges_nageur</code></td><td data-label="Effet">lecture</td></tr>
+<tr><td data-label="Demande">Résumé d'un groupe sur une période : volume nagé et nombre de séances par nageur, volume et charge externe du groupe</td><td data-label="Outil"><code>resume_groupe</code></td><td data-label="Effet">lecture</td></tr>
+<tr><td data-label="Demande">État d'ensemble d'un groupe sur les quatre dernières semaines : effectif, volume total, charge externe totale</td><td data-label="Outil"><code>etat_groupe</code></td><td data-label="Effet">lecture</td></tr>
+<tr class="row-key"><td data-label="Demande"><strong>Créer</strong> une séance</td><td data-label="Outil"><code>creer_seance</code></td><td data-label="Effet">écrit dans l'app</td></tr>
+<tr class="row-key"><td data-label="Demande"><strong>Modifier</strong> une séance encore planifiée (tout son contenu est remplacé)</td><td data-label="Outil"><code>modifier_seance</code></td><td data-label="Effet">écrit dans l'app</td></tr>
+<tr class="row-key"><td data-label="Demande"><strong>Créer</strong> un groupe, dans la limite de votre offre</td><td data-label="Outil"><code>creer_groupe</code></td><td data-label="Effet">écrit dans l'app</td></tr>
+<tr class="row-key"><td data-label="Demande"><strong>Créer</strong> la fiche d'un nageur, dans la limite de votre offre (son compte de connexion n'est pas créé)</td><td data-label="Outil"><code>creer_nageur</code></td><td data-label="Effet">écrit dans l'app</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="limites">Ce qu'il ne fait pas</h2>
+<ul>
+<li><strong>Aucune suppression</strong> : aucun outil n'efface une séance, un groupe ou un nageur.</li>
+<li><strong>Aucune donnée de santé, ni individuelle ni de groupe</strong> : ni questionnaire, ni charge interne (effort ressenti), ni ACWR, ni Hooper, ni statut, ni poids — aucune métrique de santé ne sort par le MCP.</li>
+<li>Pas de gestion des équipes, des présences, des compétitions ni des abonnements : cela reste dans l'application.</li>
+<li>Il ne voit pas d'autres groupes que ceux de votre compte, ni les données d'un autre club.</li>
+</ul>
+
+<h2 id="retirer">Retirer l'accès</h2>
+<p>Retirez le connecteur SwimTrackr dans les réglages de Claude ou de ChatGPT, là où vous l'avez ajouté. L'assistant n'a plus accès à SwimTrackr. Pour le rebrancher plus tard, il faudra repasser par la page de consentement SwimTrackr et autoriser à nouveau.</p>
+
+<h2 id="depannage">Dépannage</h2>
+<details class="q"><summary>« Impossible de trouver un serveur MCP à cette URL »</summary><div class="a"><p>Vérifiez l'adresse : elle doit être complète, sans espace, et se terminer par <code>/functions/v1/mcp</code>. Le plus sûr est de la copier depuis cette page.</p></div></details>
+<details class="q"><summary>Le serveur refuse en parlant de l'offre Découverte</summary><div class="a"><p>Votre club n'est pas abonné : le serveur MCP est réservé aux offres payantes. L'abonnement se souscrit dans l'application iPhone. <a href="index.html#offres">Voir les offres</a></p></div></details>
+<details class="q"><summary>L'assistant ne voit pas un groupe, ou refuse d'y écrire</summary><div class="a"><p>C'est normal : il agit avec les droits de votre compte, et ne voit que les groupes que vous encadrez. Si vous devez y avoir accès, voyez-le avec l'administrateur de votre club.</p></div></details>
+
+<div class="notice">
+<p><strong>Une question sur le connecteur ?</strong> Écrivez à <a href="mailto:bart.lecon60@gmail.com?subject=SwimTrackr%20-%20Claude%20et%20ChatGPT">bart.lecon60@gmail.com</a>. Nous répondons sous 48 h ouvrées.</p>
+</div>
+</div>
+</div>
+
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div class="footer-id">
+<p class="footer-brand"><img src="assets/logo.png" width="28" height="28" alt="">SwimTrackr</p>
+<p>Éditeur : Charles Andrade, éditeur individuel, France.</p>
+<p>Support : <a href="mailto:bart.lecon60@gmail.com?subject=Support%20SwimTrackr">bart.lecon60@gmail.com</a><br>Réponse sous 48 h ouvrées.</p>
+</div>
+<nav aria-label="Pied de page"><ul><li><a href="index.html">Accueil</a></li><li><a href="faq.html">FAQ</a></li><li><a href="mcp.html" aria-current="page">Claude &amp; ChatGPT</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="cgu.html">CGU</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="supprimer-compte.html">Suppression de compte</a></li></ul></nav>
+</div>
+<div class="wrap footer-legal">
+<p>© 2026 Charles Andrade · SwimTrackr</p>
+<p><a href="index.html#contact">Contacter le support</a></p>
+</div>
+</footer>
+</body>
+</html>
